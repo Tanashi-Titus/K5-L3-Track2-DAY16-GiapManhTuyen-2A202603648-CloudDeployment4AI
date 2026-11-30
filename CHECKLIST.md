@@ -31,3 +31,7 @@
 - [x] Lệnh dọn đúng nhánh in `cleanup_ok lab=...`. Đã lưu dòng này cho đúng tên lab.
 - [x] AWS: đã xóa secret tự tạo và lưu đầu ra có `DeletionDate`.
 - [x] Đã điền báo cáo và kiểm tra bản nộp theo [SUBMISSION.md](SUBMISSION.md). Bằng chứng chỉ chứa dữ liệu mẫu và phần thông tin được phép chia sẻ.
+
+## L4 · Tự chọn
+
+- [x] Đã verify chuỗi `v1 → v2 → v1`, xác nhận version sau rollback và lưu `request_id`/log trong báo cáo.

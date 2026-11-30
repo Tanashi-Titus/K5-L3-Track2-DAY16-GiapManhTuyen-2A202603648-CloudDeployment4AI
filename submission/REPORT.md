@@ -48,10 +48,28 @@ CloudWatch cũng ghi nhận `/healthz` trả về `200 OK`.
 ```json
 {
   "Name": "day16/day16-tuyen-2a202603648/llm-api-key/gemini",
-  "DeletionDate": "2026-11-30T20:27:38.822000+07:00"
+  "DeletionDate": "2026-12-07T20:56:59.039000+07:00"
 }
 ```
 
-## Phần tự chọn hoặc lỗi còn gặp
+## L4 · Thử phát hành và quay lui (tự chọn)
 
-Model `gemini-3.5-flash` ban đầu trả 503; đổi sang `gemini-3.5-flash-lite` và lượt verify mới trả thành công. Bài được chạy trên AWS account cá nhân.
+Đã deploy và verify theo thứ tự `v1 → v2 → v1`. Cả ba lượt có `status: ok`; sau rollback, trường `version` trở lại `v1`. Hai tag dùng cùng image digest vì mã ứng dụng không đổi giữa các lượt.
+
+| Bước | Kết quả verify | `request_id` |
+| --- | --- | --- |
+| `v1` đầu | `status: ok`, `version: v1` | `efd6c09d739047e9aae0053fa6bf2a5f` |
+| `v2` | `status: ok`, `version: v2` | `fe854a274c4b474c85c6205976521db4` |
+| Rollback về `v1` | `status: ok`, `version: v1` | `9f17d03621064f7b93fc366b9b64765c` |
+
+CloudWatch `chat_ok` cho ba lượt:
+
+```text
+2026-11-30T13:45:27.289000+00:00 ecs/chatbot/843b919709e548ffa3c5c029a745645f INFO:     chat_ok request_id=efd6c09d739047e9aae0053fa6bf2a5f version=v1 latency_ms=5381 tool_calls=2
+2026-11-30T13:48:54.104000+00:00 ecs/chatbot/6627d80af70a45f8bc4dc331b9f75e1b INFO:     chat_ok request_id=fe854a274c4b474c85c6205976521db4 version=v2 latency_ms=2944 tool_calls=2
+2026-11-30T13:53:09.316000+00:00 ecs/chatbot/7a6f03df4cef4afbbee12c27f92d5ea7 INFO:     chat_ok request_id=9f17d03621064f7b93fc366b9b64765c version=v1 latency_ms=2891 tool_calls=2
+```
+
+## Phần lỗi còn gặp
+
+Model `gemini-3.5-flash` ban đầu trả 503; đổi sang `gemini-3.5-flash-lite` và các lượt verify sau đó thành công. Bài được chạy trên AWS account cá nhân.
