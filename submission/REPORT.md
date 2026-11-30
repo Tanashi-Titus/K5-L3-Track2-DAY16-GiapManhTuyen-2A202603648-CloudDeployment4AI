@@ -20,6 +20,8 @@ Deployed v1 (sha256:08d77faaf6f374ed5a3b8b509005c263f16185f43d07445304ca6e3a9939
 DAY16_SMOKE {"status": "ok", "version": "v1", "model": "gemini-3.5-flash-lite", "provider": "gemini", "request_id": "31fbc3fffc884df9a2aee826bff13034", "reply": "Theo ghi chú Day 16, việc triển khai chatbot lên cloud thường bao gồm các bước chính sau:\n\n1. **Chuẩn bị ứng dụng và Docker hóa đóng gói container:** Đảm bảo ứng dụng chatbot hoạt động ổn định và được đóng gói thành container (Docker image).\n2. **Quản lý bảo mật (Secrets):** Cung cấp các thông tin xác thực (credentials/API keys) khi container khởi động, đồng thời giữ giá trị của chúng tránh xa khỏi image và nhật ký (logs) của ứng dụng.\n3. **Cấu hình môi trường Cloud:** Thiết lập các dịch vụ trên cloud (như AWS hoặc GCP) để chạy container, cấu hình mạng và quyền truy cập cần thiết.\n4. **Triển khai và kiểm thử:** Đưa container lên môi trường cloud và tiến hành kiểm tra hoạt động thực tế của chatbot."}
 ```
 
+CloudWatch cũng ghi nhận `/healthz` trả về `200 OK`.
+
 ## Đối chiếu log
 
 ```text
