@@ -38,6 +38,11 @@ if not result.get("reply") or not result.get("request_id"):
 if any(result.get(field) != version.get(field) for field in release_fields):
     sys.exit("/chat and /version report different runtime settings.")
 
+# Git Bash on Windows can expose a legacy console encoding that cannot print
+# Vietnamese replies. Force UTF-8 for the machine-readable smoke result.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+
 print("DAY16_SMOKE " + json.dumps({
     "status": health["status"],
     "version": result["version"],
